@@ -13,7 +13,7 @@ unset GOMP_CPU_AFFINITY OMP_PROC_BIND OMP_PLACES || true
 module load OpenMPI/4.0.0
 mkdir -p results/snapshots
 make -B all > results/build.log 2>&1
-sha256sum src/solver.cpp src/distributed.hpp ../parallel/problem.hpp ../parallel/decomposition.hpp ../src/solver.cpp Makefile > results/source.sha256
+sha256sum src/solver.cpp src/distributed.hpp ../parallel/problem.hpp ../parallel/decomposition.hpp ../lab1/src/solver.cpp Makefile > results/source.sha256
 {
     date -Iseconds
     hostname

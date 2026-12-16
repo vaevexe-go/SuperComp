@@ -9,8 +9,8 @@ __pycache__/
 *.aux
 *.toc
 *.synctex.gz
-lab1/mpi/mpi
-lab1/mpi/tests/decomposition
+lab2/mpi
+lab2/tests/decomposition
 lab1/hybrid/hybrid
 **/report_latex/main.pdf
 **/report_latex/main.log

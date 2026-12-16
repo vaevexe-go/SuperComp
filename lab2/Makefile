@@ -7,7 +7,7 @@ all: mpi serial tests/decomposition
 mpi: src/solver.cpp src/distributed.hpp ../parallel/problem.hpp ../parallel/decomposition.hpp Makefile
 	$(MPICXX) $(CXXFLAGS) $< -o $@
 
-serial: ../src/solver.cpp Makefile
+serial: ../lab1/src/solver.cpp Makefile
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 tests/decomposition: tests/decomposition.cpp ../parallel/problem.hpp ../parallel/decomposition.hpp Makefile

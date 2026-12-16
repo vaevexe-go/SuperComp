@@ -1,0 +1,6 @@
+PASS: bad_tolerance: expected rejection, exit 2, no hang
+PASS: bad_layout: expected rejection, exit 2, no hang
+PASS: missing_reference: expected rejection, exit 2, no hang
+PASS: wrong_reference_grid: expected rejection, exit 2, no hang
+PASS: unwritable_output: expected rejection, exit 2, no hang
+NEGATIVE_TESTS_COMPLETE

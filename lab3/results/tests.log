@@ -1,0 +1,92 @@
+PASS: 36 decompositions, unique complete ownership, geometric aspect, balanced unknown counts
+PASS: odd 79x79 interior at P=2, invalid forced layout rejected, exact domain area
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=1, threads=1, layout=1x1
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=1, threads=2, layout=1x1
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=1, threads=4, layout=1x1
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=1, threads=8, layout=1x1
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=2, threads=1, layout=1x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=2, threads=2, layout=1x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=2, threads=4, layout=1x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=2, threads=8, layout=1x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=4, threads=1, layout=2x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=4, threads=2, layout=2x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=4, threads=4, layout=2x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=4, threads=8, layout=2x2
+PASS: halos, distributed stencil, global dot, Gatherv; grid=97x65, ranks=3, threads=2, layout=3x1
+PASS: halos, distributed stencil, global dot, Gatherv; grid=97x65, ranks=6, threads=2, layout=3x2
+PASS: bad_tolerance: expected rejection, exit 2, no hang
+PASS: bad_layout: expected rejection, exit 2, no hang
+PASS: missing_reference: expected rejection, exit 2, no hang
+PASS: wrong_reference_grid: expected rejection, exit 2, no hang
+PASS: unwritable_output: expected rejection, exit 2, no hang
+NEGATIVE_TESTS_COMPLETE
+PASS: hybrid/serial agreement, thread counts, unique physical-core binding, funneled MPI, uneven grids, full history, manufactured convergence
+{
+  "final_iteration_error_l2_80": 5.541049906270301e-09, 
+  "maximum_solution_difference": 6.661338147750939e-15, 
+  "runtime_files_checked": 14, 
+  "solution_max_differences": {
+    "p2_t8": 5.551115123125783e-15, 
+    "p2_t1": 5.551115123125783e-15, 
+    "p2_t2": 5.773159728050814e-15, 
+    "uneven_p6_t2": 5.10702591327572e-15, 
+    "p2_t4": 6.661338147750939e-15, 
+    "forced_2x1": 5.551115123125783e-15, 
+    "p4_t2": 5.995204332975845e-15, 
+    "p1_t4": 5.329070518200751e-15, 
+    "p4_t1": 4.440892098500626e-15, 
+    "p1_t1": 0.0, 
+    "uneven_p3_t2": 5.10702591327572e-15, 
+    "p4_t4": 5.773159728050814e-15, 
+    "p1_t2": 4.6629367034256575e-15, 
+    "p4_t8": 5.773159728050814e-15, 
+    "p1_t8": 5.551115123125783e-15
+  }, 
+  "final_iteration_error_max_80": 3.3455875847465677e-09, 
+  "functional_max_increase": 7.275957614183426e-12, 
+  "manufactured_l2_errors": [
+    0.0147600264901, 
+    0.00352337488739, 
+    0.000873062070071
+  ], 
+  "manufactured_error_ratios": [
+    4.189172870285665, 
+    4.035652226998556
+  ], 
+  "passed": true
+}
+PASS: hybrid/serial agreement, thread counts, unique physical-core binding, funneled MPI, uneven grids, full history, manufactured convergence
+{
+  "final_iteration_error_l2_80": 5.541049906270301e-09, 
+  "maximum_solution_difference": 6.661338147750939e-15, 
+  "runtime_files_checked": 22, 
+  "solution_max_differences": {
+    "p2_t8": 5.551115123125783e-15, 
+    "p2_t1": 5.551115123125783e-15, 
+    "p2_t2": 5.773159728050814e-15, 
+    "uneven_p6_t2": 5.10702591327572e-15, 
+    "p2_t4": 6.661338147750939e-15, 
+    "forced_2x1": 5.551115123125783e-15, 
+    "p4_t2": 5.995204332975845e-15, 
+    "p1_t4": 5.329070518200751e-15, 
+    "p4_t1": 4.440892098500626e-15, 
+    "p1_t1": 0.0, 
+    "uneven_p3_t2": 5.10702591327572e-15, 
+    "p4_t4": 5.773159728050814e-15, 
+    "p1_t2": 4.6629367034256575e-15, 
+    "p4_t8": 5.773159728050814e-15, 
+    "p1_t8": 5.551115123125783e-15
+  }, 
+  "final_iteration_error_max_80": 3.3455875847465677e-09, 
+  "functional_max_increase": 7.275957614183426e-12, 
+  "manufactured_l2_errors": [
+    0.0147600264901, 
+    0.00352337488739, 
+    0.000873062070071
+  ], 
+  "manufactured_error_ratios": [
+    4.189172870285665, 
+    4.035652226998556
+  ], 
+  "passed": true
+}

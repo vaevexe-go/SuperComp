@@ -1,0 +1,4 @@
+mpicxx -O1 -std=c++11 -Wall -Wextra -DOMPI_SKIP_MPICXX=1 -fopenmp src/solver.cpp -o hybrid
+mpicxx -O1 -std=c++11 -Wall -Wextra -DOMPI_SKIP_MPICXX=1 -Wno-unknown-pragmas ../lab2/src/solver.cpp -o mpi
+g++ -O1 -std=c++11 -Wall -Wextra -DOMPI_SKIP_MPICXX=1 -Wno-unknown-pragmas ../lab1/src/solver.cpp -o serial
+g++ -O1 -std=c++11 -Wall -Wextra -DOMPI_SKIP_MPICXX=1 tests/decomposition.cpp -o tests/decomposition

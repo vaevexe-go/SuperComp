@@ -1,0 +1,8 @@
+6c696eba90cb5a5405ef36a7bcf1e9ae81a003f8f7d3a81602ef1c47d9eace48  src/solver.cpp
+0aa53bd341c579430e7bcf0f49ddff6cef86506c9728dd882d91073687c13844  src/distributed.hpp
+a69afb42c46aab0ab610851318282374797054226dcb99d3c946e583e94c4362  ../parallel/problem.hpp
+1bbceb1ab25d8b154e8dbf84e171d57d29708ee062bc8d3cfe8d2958a7c6c55b  ../parallel/decomposition.hpp
+fef50e346a04ffee85a4daf07cdd2df11e0902ac9fa40eb58c02f397d08bc0da  ../lab1/src/solver.cpp
+f832d400b871f63e67d139b61861c29db3a849834b0a7beb60fd21e230e9832f  ../lab2/src/solver.cpp
+d3d76a639f2acd47398951ac6e13936ce1f89a348e90f5701d529fa221971ed8  ../lab2/src/distributed.hpp
+6a6d0de78a0cda5615ac23451334dbd3accd023696a31f02d97881055a922641  Makefile

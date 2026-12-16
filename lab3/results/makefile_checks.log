@@ -1,0 +1,8 @@
+./tests/decomposition
+PASS: 36 decompositions, unique complete ownership, geometric aspect, balanced unknown counts
+PASS: odd 79x79 interior at P=2, invalid forced layout rejected, exact domain area
+OMP_NUM_THREADS=4 OMP_DYNAMIC=FALSE OMP_PLACES=cores OMP_PROC_BIND=close mpirun --bind-to core --map-by slot:PE=4 -np 1 ./hybrid --self-test
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=1, threads=4, layout=1x1
+OMP_NUM_THREADS=4 OMP_DYNAMIC=FALSE OMP_PLACES=cores OMP_PROC_BIND=close mpirun --bind-to core --map-by slot:PE=4 -np 2 ./hybrid --self-test
+PASS: halos, distributed stencil, global dot, Gatherv; grid=80x80, ranks=2, threads=4, layout=1x2
+MAKEFILE_CHECKS_COMPLETE

@@ -1,0 +1,78 @@
+#!/bin/bash
+#BSUB -J lab3_hybrid_O1
+#BSUB -q normal
+#BSUB -n 32
+#BSUB -m "polus-c2-ib.bmc.hpc.cs.msu.ru polus-c3-ib.bmc.hpc.cs.msu.ru"
+#BSUB -R span[ptile=16]
+#BSUB -W 01:00
+#BSUB -o results/bench.%J.out
+#BSUB -e results/bench.%J.err
+set -euo pipefail
+export LC_ALL=C OMP_DYNAMIC=FALSE OMP_PLACES=cores OMP_PROC_BIND=close
+unset GOMP_CPU_AFFINITY || true
+module load OpenMPI/4.0.0
+mkdir -p results/snapshots
+make -B all > results/build.log 2>&1
+sha256sum src/solver.cpp src/distributed.hpp ../parallel/problem.hpp ../parallel/decomposition.hpp ../lab1/src/solver.cpp ../lab2/src/solver.cpp ../lab2/src/distributed.hpp Makefile > results/source.sha256
+{
+    date -Iseconds
+    hostname
+    mpicxx --version | head -1
+    mpirun --version | head -1
+    lscpu
+    echo "LSB_JOBID=${LSB_JOBID:-unknown}"
+    echo "LSB_HOSTS=${LSB_HOSTS:-unknown}"
+} > results/environment.txt
+runhybrid() {
+    local p=$1 t=$2; shift 2
+    OMP_NUM_THREADS="$t" mpirun --bind-to core --map-by "ppr:$((16/t)):node" --cpus-per-proc "$t" -np "$p" ./hybrid "$@"
+}
+runmpi() { local p=$1; shift; OMP_NUM_THREADS=1 mpirun --bind-to core --map-by ppr:16:node -np "$p" ./mpi "$@"; }
+echo 'mode,M,N,threads,iterations,seconds,step_norm,relative_residual,solution_norm,functional,restarts,converged,sine_error_l2,sine_error_max,epsilon,manufactured' > results/serial_raw.csv
+cp results/serial_raw.csv results/checks_serial.csv
+echo 'mode,M,N,processes,threads,px,py,iterations,seconds,step_norm,relative_residual,solution_norm,functional,restarts,converged,sine_error_l2,sine_error_max,epsilon,manufactured' > results/hybrid_raw.csv
+cp results/hybrid_raw.csv results/mpi_raw.csv
+cp results/hybrid_raw.csv results/checks_hybrid.csv
+./tests/decomposition > results/tests.log
+for n in 20 40 80; do
+    taskset -c 0 ./serial "$n" "$n" 1e-9 "results/solution_serial_${n}.csv" - >> results/checks_serial.csv
+    runhybrid 2 4 "$n" "$n" 1e-11 "results/exact_hybrid_${n}.csv" "results/trace_exact_${n}.csv" 1 >> results/checks_hybrid.csv
+done
+taskset -c 0 ./serial 80 80 1e-12 results/reference_80.csv - >> results/checks_serial.csv
+for p in 1 2 4; do
+    for t in 1 2 4 8; do
+        runhybrid "$p" "$t" --self-test >> results/tests.log
+        runhybrid "$p" "$t" 80 80 1e-9 "results/solution_80_p${p}_t${t}.csv" - 0 --runtime "results/runtime_p${p}_t${t}.csv" --layout "results/layout_p${p}_t${t}.csv" >> results/checks_hybrid.csv
+    done
+done
+taskset -c 0 ./serial 97 65 1e-9 results/solution_serial_97_65.csv - >> results/checks_serial.csv
+for p in 3 6; do
+    runhybrid "$p" 2 --self-test 97 65 >> results/tests.log
+    runhybrid "$p" 2 97 65 1e-9 "results/solution_97_65_p${p}_t2.csv" - 0 --runtime "results/runtime_uneven_p${p}_t2.csv" >> results/checks_hybrid.csv
+done
+runhybrid 2 4 80 80 1e-9 results/solution_forced.csv - 0 --px 2 --py 1 >> results/checks_hybrid.csv
+runhybrid 2 4 80 80 1e-9 results/solution_diagnostics.csv results/trace_hybrid_80.csv 0 --reference results/reference_80.csv --snapshots results/snapshots --snapshot-every 50 >> results/checks_hybrid.csv
+bash tests/failures.sh >> results/tests.log
+python tests/check_results.py results >> results/tests.log
+echo 'HYBRID_CORRECTNESS_COMPLETE'
+for dims in '20 20' '40 40' '80 80' '400 600' '800 1200'; do
+    read -r m n <<< "$dims"
+    if [ "$m" -le 80 ]; then repeats=5; taskset -c 0 ./serial "$m" "$n" 1e-9 - - >/dev/null; else repeats=3; fi
+    for ((i=0;i<repeats;i++)); do taskset -c 0 ./serial "$m" "$n" 1e-9 - - >> results/serial_raw.csv; done
+done
+for p in 1 2; do
+    runhybrid "$p" 4 80 80 1e-9 - - >/dev/null
+    for i in 1 2 3 4 5; do runhybrid "$p" 4 80 80 1e-9 - - >> results/hybrid_raw.csv; done
+done
+for dims in '400 600 2' '800 1200 4'; do
+    read -r m n p <<< "$dims"
+    for t in 1 2 4 8; do
+        for i in 1 2 3; do runhybrid "$p" "$t" "$m" "$n" 1e-9 - - >> results/hybrid_raw.csv; done
+        runhybrid "$p" "$t" "$m" "$n" 1e-9 - - 0 --runtime "results/runtime_p${p}_t${t}_large.csv" --layout "results/layout_${m}_${n}_t${t}.csv" >> results/checks_hybrid.csv
+        for i in 1 2 3; do runmpi "$((p*t))" "$m" "$n" 1e-9 - - >> results/mpi_raw.csv; done
+    done
+done
+runhybrid 4 8 800 1200 1e-9 results/solution_800_1200.csv - >> results/checks_hybrid.csv
+python tests/check_results.py results >> results/tests.log
+gzip -c results/solution_800_1200.csv > results/solution_800_1200.csv.gz
+echo 'HYBRID_STAGE_COMPLETE'

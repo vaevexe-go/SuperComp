@@ -1,0 +1,9 @@
+rank,host,thread,cpu,core,socket,affinity_cpus,mpi_thread_provided
+0,polus-c2-ib.bmc.hpc.cs.msu.ru,0,0,8,0,8,1
+0,polus-c2-ib.bmc.hpc.cs.msu.ru,1,8,24,0,8,1
+0,polus-c2-ib.bmc.hpc.cs.msu.ru,2,16,40,0,8,1
+0,polus-c2-ib.bmc.hpc.cs.msu.ru,3,24,48,0,8,1
+1,polus-c2-ib.bmc.hpc.cs.msu.ru,0,32,72,0,8,1
+1,polus-c2-ib.bmc.hpc.cs.msu.ru,1,40,80,0,8,1
+1,polus-c2-ib.bmc.hpc.cs.msu.ru,2,48,88,0,8,1
+1,polus-c2-ib.bmc.hpc.cs.msu.ru,3,56,96,0,8,1

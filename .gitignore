@@ -11,6 +11,8 @@ __pycache__/
 *.synctex.gz
 lab2/mpi
 lab2/tests/decomposition
-lab1/hybrid/hybrid
+lab3/hybrid
+lab3/mpi
+lab3/tests/decomposition
 **/report_latex/main.pdf
 **/report_latex/main.log

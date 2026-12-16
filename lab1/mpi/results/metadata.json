@@ -1,0 +1,33 @@
+{
+  "stage": 2,
+  "date": "2026-12-16",
+  "date_text": "16 декабря 2026 года",
+  "job_id": 1660926,
+  "job_status": "DONE",
+  "negative_tests_job_id": 1660930,
+  "negative_tests_passed": true,
+  "nodes": [
+    "polus-c3-ib",
+    "polus-c4-ib"
+  ],
+  "full_hostnames": [
+    "polus-c3-ib.bmc.hpc.cs.msu.ru",
+    "polus-c4-ib.bmc.hpc.cs.msu.ru"
+  ],
+  "compiler": "g++ (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)",
+  "compiler_tex": "g++ (GCC) 4.8.5 20150623 (Red Hat 4.8.5-16)",
+  "mpi": "mpirun (Open MPI) 4.0.0",
+  "mpi_tex": "mpirun (Open MPI) 4.0.0",
+  "base_flags": "-O1 -std=c++11 -Wall -Wextra -Wno-unknown-pragmas -DOMPI_SKIP_MPICXX=1",
+  "physical_cores_per_node": 20,
+  "logical_online_on_baseline_node": 40,
+  "smt_on_baseline_node": 2,
+  "mpi_ranks_largest": 32,
+  "allocated_lsf_slots": 40,
+  "timing_measurements": 60,
+  "small_repeats": 5,
+  "large_repeats": 3,
+  "aggregation": "median",
+  "history_during_timing": false,
+  "geometric_aspect_convention": "inclusive geometric domain nodes; shared interfaces have a unique unknown owner"
+}

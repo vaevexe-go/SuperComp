@@ -1,0 +1,21 @@
+{
+  "final_iteration_error_l2_80": 5.541049865576194e-09, 
+  "mpi_80_p4_max_difference": 4.440892098500626e-15, 
+  "uneven_97x65_p3_max_difference": 4.218847493575595e-15, 
+  "final_iteration_error_max_80": 3.3455882508803825e-09, 
+  "functional_max_increase": 0.0, 
+  "manufactured_l2_errors": [
+    0.0147600264901, 
+    0.00352337488739, 
+    0.00087306207007
+  ], 
+  "manufactured_error_ratios": [
+    4.189172870285665, 
+    4.035652227003178
+  ], 
+  "uneven_97x65_p6_max_difference": 4.440892098500626e-15, 
+  "passed": true, 
+  "mpi_80_p2_max_difference": 5.551115123125783e-15, 
+  "forced_2x1_max_difference": 4.6629367034256575e-15, 
+  "mpi_80_p1_max_difference": 0.0
+}

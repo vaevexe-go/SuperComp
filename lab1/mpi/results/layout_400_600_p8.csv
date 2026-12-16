@@ -1,0 +1,9 @@
+rank,host,cx,cy,x0,x1,y0,y1,geometric_nx,geometric_ny,sx,sy,nx,ny
+0,polus-c4-ib.bmc.hpc.cs.msu.ru,0,0,0,200,0,150,201,151,1,1,199,149
+1,polus-c4-ib.bmc.hpc.cs.msu.ru,0,1,0,200,150,300,201,151,1,150,199,150
+2,polus-c4-ib.bmc.hpc.cs.msu.ru,0,2,0,200,300,450,201,151,1,300,199,150
+3,polus-c4-ib.bmc.hpc.cs.msu.ru,0,3,0,200,450,600,201,151,1,450,199,150
+4,polus-c4-ib.bmc.hpc.cs.msu.ru,1,0,200,400,0,150,201,151,200,1,200,149
+5,polus-c4-ib.bmc.hpc.cs.msu.ru,1,1,200,400,150,300,201,151,200,150,200,150
+6,polus-c4-ib.bmc.hpc.cs.msu.ru,1,2,200,400,300,450,201,151,200,300,200,150
+7,polus-c4-ib.bmc.hpc.cs.msu.ru,1,3,200,400,450,600,201,151,200,450,200,150

@@ -1,0 +1,3 @@
+rank,host,cx,cy,x0,x1,y0,y1,geometric_nx,geometric_ny,sx,sy,nx,ny
+0,polus-c4-ib.bmc.hpc.cs.msu.ru,0,0,0,80,0,40,81,41,1,1,79,39
+1,polus-c4-ib.bmc.hpc.cs.msu.ru,0,1,0,80,40,80,81,41,1,40,79,40

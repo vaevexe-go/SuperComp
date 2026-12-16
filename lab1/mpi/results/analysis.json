@@ -1,0 +1,31 @@
+{
+  "configurations": 16,
+  "timings": 60,
+  "best": {
+    "mode": "mpi",
+    "M": 800,
+    "N": 1200,
+    "processes": 32,
+    "threads": 1,
+    "repeats": 3,
+    "median_seconds": 5.509746476,
+    "min_seconds": 5.493007302,
+    "max_seconds": 5.651122593,
+    "iterations": 3178,
+    "px": 4,
+    "py": 8,
+    "relative_residual": 2.54084546184e-14,
+    "speedup": 23.332938760973946,
+    "efficiency": 0.7291543362804358
+  },
+  "local_error_extent": [
+    -0.3500000000000002,
+    0.9499999999999998,
+    2.725,
+    4.025
+  ],
+  "local_error_center": [
+    0.2999999999999998,
+    3.375
+  ]
+}
